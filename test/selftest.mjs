@@ -2680,8 +2680,8 @@ async function withServer(start, fn) {
   }, { folders: { INBOX: { messages: [] } } })
 
   // -- W10: the dispatch prompt is laid out static-first (label, Policy,
-  //         rules pointer, then the envelope line and the Body block: the
-  //         first text part verbatim)
+  //         then the envelope line and the Body block: the first text part
+  //         verbatim)
   await tServer(async (srv) => {
     srv.state.folders.INBOX.messages.push(...inboxMessages().slice(0, 1))
     const stub = makeSessionStub()
@@ -2695,7 +2695,6 @@ async function withServer(start, fn) {
       '',
       'Policy:',
       'Forward it to the on-call list.',
-      '(Execution rules: dsh-email skill, "Trigger session" section.)',
       '',
       'uid 1 | INTERNALDATE 2026-10-01T10:00:00.000Z | From: one@example.com | Subject: First message',
       '',
@@ -2716,7 +2715,6 @@ async function withServer(start, fn) {
       '',
       'Policy:',
       'P',
-      '(Execution rules: dsh-email skill, "Trigger session" section.)',
       '',
       envelope,
     ].join('\n')

@@ -375,7 +375,7 @@ export interface TriggerPromptFields {
  * static -> dynamic layering convention of the sibling trigger plugins):
  * the type label line (always line one: skill matching and trigger-session
  * self-identification depend on it), the Policy block (the user prompt
- * verbatim) and the execution-rules pointer form the static layer; the
+ * verbatim) form the static layer; the
  * envelope data line and the optional Body block (the message body part,
  * first text else first html, capped at the read-body budget; the
  * truncation note is present only when the body was cut) form the dynamic
@@ -388,7 +388,6 @@ export function buildTriggerPrompt(f: TriggerPromptFields): string {
     '',
     'Policy:',
     f.policy,
-    '(Execution rules: dsh-email skill, "Trigger session" section.)',
     '',
     `uid ${f.uid} | INTERNALDATE ${f.internalDate} | From: ${f.from} | Subject: ${f.subject}`,
   ]
